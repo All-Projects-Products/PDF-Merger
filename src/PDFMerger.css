@@ -1,0 +1,405 @@
+.workspace-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #f2f3f8;
+  overflow: hidden;
+}
+
+/* Main Workspace */
+.workspace-main {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Banner */
+.workspace-banner {
+  width: 100%;
+  background: #e1f5fe;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 16px 24px;
+  border: 1px solid #b3e5fc;
+  flex-shrink: 0;
+}
+
+.workspace-banner p {
+  color: #01579b;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Grid Area */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Base Card Design */
+.file-card,
+.add-file-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #f1f5f9;
+}
+
+.file-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-border);
+}
+
+.file-card-preview {
+  height: 200px;
+  background: #f8fafc;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.preview-icon {
+  color: var(--primary);
+  opacity: 0.25;
+}
+
+.file-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #1e293b;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border: 2px solid white;
+  z-index: 10;
+}
+
+.file-card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: all 0.2s ease;
+  z-index: 20;
+}
+
+.file-card:hover .file-card-actions {
+  opacity: 1;
+}
+
+.card-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.card-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+}
+
+.card-btn.delete:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.file-card-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.file-card-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-card-size {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Add Box Design - RESTORED */
+.add-file-box {
+  border: 2px dashed #cbd5e1;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.add-file-box:hover {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.add-file-box.empty-state {
+  grid-column: 1 / -1;
+  height: 400px;
+  background: white;
+}
+
+.add-file-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.plus-circle {
+  width: 64px;
+  height: 64px;
+  background: var(--primary) !important;
+  color: white !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+  transition: transform 0.2s;
+}
+
+.empty-state .plus-circle {
+  width: 100px;
+  height: 100px;
+}
+
+.add-file-box span {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #334155;
+}
+
+.empty-state span {
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.drop-hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+/* Sidebar Styling */
+.action-sidebar {
+  width: 360px;
+  background: white;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.sidebar-top {
+  flex: 1;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.sidebar-info-box {
+  background: #f0f9ff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  border-left: 4px solid #0ea5e9;
+}
+
+.sidebar-summary h3 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.summary-item .value {
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.sidebar-footer {
+  padding: 24px;
+  background: #fff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.main-merge-btn-purple {
+  width: 100%;
+  height: 64px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+}
+
+.main-merge-btn-purple:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* MOBILE AND TABLET FIXES */
+@media (max-width: 1024px) {
+  .workspace-layout {
+    flex-direction: column;
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .workspace-main {
+    padding: 20px;
+    overflow-y: visible;
+  }
+
+  .action-sidebar {
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .sidebar-top {
+    padding: 30px 20px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .file-card,
+  .add-file-box {
+    height: 260px;
+  }
+
+  .file-card-preview {
+    height: 160px;
+  }
+
+  .file-card-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .workspace-banner {
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .workspace-banner p {
+    font-size: 0.8rem;
+  }
+
+  .sidebar-title {
+    font-size: 1.4rem;
+  }
+
+  .file-card,
+  .add-file-box {
+    height: 220px;
+    padding: 8px;
+  }
+
+  .file-card-preview {
+    height: 130px;
+  }
+
+  .file-card-name {
+    font-size: 0.8rem;
+  }
+
+  .sidebar-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 12px 16px;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .main-merge-btn-purple {
+    height: 56px;
+    font-size: 1.1rem;
+  }
+
+  .action-sidebar {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 400px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
